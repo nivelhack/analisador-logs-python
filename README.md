@@ -1,1 +1,48 @@
 # analisador-logs-python
+
+# LOGS:
+2026-12-23 10:01:12 FAILED_LOGIN ip=192.168.1.10 user=admin
+2026-12-23 10:01:20 FAILED_LOGIN ip=192.168.1.10 user=admin
+2026-12-23 10:02:05 SUCCESS_LOGIN ip=192.168.1.25 user=ana
+2026-12-23 10:03:11 FAILED_LOGIN ip=10.0.0.8 user=root
+
+# Analisador de logs com python:
+
+from collections import Counter
+from pathlib import Path
+
+
+def analisar_log(caminho_arquivo: str) -> dict:
+    caminho = Path(caminho_arquivo)
+    if not caminho.exists():
+        raise FileNotFoundError(f"Arquivo não encontrado: {caminho_arquivo}")
+
+    contagem_eventos = Counter()
+    contagem_ips_falha = Counter()
+
+    with caminho.open("r", encoding="utf-8") as arquivo:
+        for linha in arquivo:
+            linha = linha.strip()
+            if not linha:
+                continue
+
+            partes = linha.split()
+            evento = next((p for p in partes if p in {"FAILED_LOGIN", "SUCCESS_LOGIN"}), "OUTRO")
+            contagem_eventos[evento] += 1
+
+            if evento == "FAILED_LOGIN":
+                ip_parte = next((p for p in partes if p.startswith("ip=")), None)
+                if ip_parte:
+                    ip = ip_parte.split("=", 1)[1]
+                    contagem_ips_falha[ip] += 1
+
+    return {
+        "eventos": dict(contagem_eventos),
+        "ips_falha": dict(contagem_ips_falha),
+    }
+
+
+if __name__ == "__main__":
+    resumo = analisar_log("sample_auth.log")
+    print("Resumo de eventos:", resumo["eventos"])
+    print("Tentativas falhas por IP:", resumo["ips_falha"])
