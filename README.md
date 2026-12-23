@@ -25,8 +25,11 @@ python analisador_logs.py
 
 # LOGS:
 **2026-12-23 10:01:12 FAILED_LOGIN ip=192.168.1.10 user=admin**
+
 **2026-12-23 10:01:20 FAILED_LOGIN ip=192.168.1.10 user=admin**
+
 **2026-12-23 10:02:05 SUCCESS_LOGIN ip=192.168.1.25 user=ana**
+
 **2026-12-23 10:03:11 FAILED_LOGIN ip=10.0.0.8 user=root**
 
 # Analisador de logs com python:
