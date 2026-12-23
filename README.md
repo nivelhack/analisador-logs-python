@@ -1,4 +1,27 @@
-# analisador-logs-python
+
+# Analisador Simples de Logs em Python
+
+Script em Python desenvolvido para ler arquivos de log em texto e contabilizar ocorrências de eventos e tentativas de falha de login por IP em arquivos de teste locais.
+
+## 📌 Objetivo
+Demonstrar automação básica de leitura e sumarização de logs, habilidade essencial em rotinas de monitoramento e análise de segurança (Blue Team / SOC).
+
+## ▶️ Como executar
+1. Certifique-se de ter o Python 3 instalado.
+2. Mantenha o arquivo `sample_auth.log` na mesma pasta que o script `analisador_logs.py`.
+3. No terminal, execute o comando abaixo:
+
+python analisador_logs.py
+
+## 📂 Arquivos do projeto
+- `analisador_logs.py`: script principal que realiza a leitura do arquivo e exibe o resumo.
+- `sample_auth.log`: arquivo de exemplo contendo registros simulados de autenticação para testes.
+
+## 🛠️ Conceitos praticados
+- Leitura segura de arquivos com `pathlib.Path` e `open()`
+- Contagem estruturada de eventos com `collections.Counter`
+- Extração simples de campos em linhas de log (evento e endereço IP)
+
 
 # LOGS:
 **2026-12-23 10:01:12 FAILED_LOGIN ip=192.168.1.10 user=admin**
